@@ -1,0 +1,78 @@
+ACTUALIZACIONES REALIZADAS Y PREPARACIÓN 
+
+Proyecto: AdAway modificado y reforzado para bloqueo permanente de anuncios y sitios para adultos .
+
+MEJORAS IMPLEMENTADAS
+1. Fuente de Hosts permanente y no eliminable.
+   - Se introdujo un origen permanente con identificador fijo.
+   - Se bloquea la eliminación y desactivación del origen principal.
+   - Se añade una diferenciación visual clara para identificarlo.
+
+2. Diálogo obligatorio al primer arranque.
+   - Se crea un sistema de control de primer inicio con SharedPreferences.
+   - Se muestra un aviso obligatorio no cancelable.
+   - Tras aceptar, se activa automáticamente el bloqueo de anuncios.
+
+3. Protección con Device Administrator.
+   - Se añade la integración con Device Admin para impedir la desinstalación.
+   - Se solicita la activación al usuario si no está ya habilitada.
+   - Se registran y gestionan eventos del sistema relacionados.
+
+4. Servicio en segundo plano permanente.
+   - Se crea un servicio foreground persistente.
+   - Se incorpora un Worker de WorkManager para asegurar el arranque.
+   - Se muestra una notificación persistente que indica que la aplicación sigue funcionando.
+   - Se inicia al arrancar el sistema y tras la aceptación del usuario.
+
+5. Mejora de estabilidad del sistema.
+   - Monitorización continua del estado del bloqueo de anuncios.
+   - Reinicio automático del servicio si se cierra.
+   - Comprobación del estado al volver a la aplicación.
+   - Reintentos y manejo de errores sobre servicios y arranque.
+
+6. Interfaz moderna con Jetpack Compose.
+   - Se añade una actividad moderna visualmente más limpia y actualizada.
+   - Se integra un sistema de colores inspirado en iOS.
+   - Se mejora la experiencia general de la interfaz.
+
+ARCHIVOS MODIFICADOS (rutas desde app)
+- src/main/java/org/adaway/db/AppDatabase.java
+- src/main/java/org/adaway/db/dao/HostsSourceDao.java
+- src/main/java/org/adaway/ui/hosts/HostsSourcesAdapter.java
+- src/main/java/org/adaway/ui/hosts/HostsSourcesViewCallback.java
+- src/main/java/org/adaway/ui/hosts/HostsSourcesFragment.java
+- src/main/res/values/strings_hosts.xml
+- src/main/java/org/adaway/helper/FirstRunHelper.java
+- src/main/java/org/adaway/ui/dialog/PermanentWarningDialog.java
+- src/main/java/org/adaway/ui/home/HomeActivity.java
+- src/main/res/values/strings.xml
+- src/main/java/org/adaway/broadcast/DeviceAdminReceiver.java
+- src/main/java/org/adaway/helper/DeviceAdminHelper.java
+- src/main/res/xml/device_admin.xml
+- src/main/AndroidManifest.xml
+- src/main/java/org/adaway/service/PermanentAdBlockingService.java
+- src/main/java/org/adaway/worker/PermanentServiceWorker.java
+- src/main/java/org/adaway/broadcast/BootReceiver.java
+- src/main/java/org/adaway/ui/compose/ModernHomeActivity.kt
+- src/main/java/org/adaway/ui/theme/Theme.kt
+- src/main/java/org/adaway/ui/theme/Type.kt
+- build.gradle
+
+TRADUCCIÓN REALIZADA
+- Se han traducido los comentarios y la documentación clave a español para facilitar mantenimiento, comprensión y publicación pública.
+- Se ha mantenido la lógica de la aplicación sin alterar el comportamiento funcional del código.
+
+PREPARACIÓN PARA GITHUB
+- El proyecto ya está documentado en español para presentación pública.
+- Se incluyen guías de uso, estabilidad y mejora operativa.
+- Se recomienda revisar los permisos y el alcance legal antes de publicar en un repositorio abierto.
+- La documentación está preparada para una versión de código con intención de publicación pública y revisión por terceros.
+
+RECOMENDACIONES FINALES
+- Añadir un README principal más corto y visual.
+- Incluir una licencia clara y un changelog visible.
+- Añadir capturas de pantalla y un ejemplo de instalación.
+- Revisar permisos del sistema antes de compartir el repositorio públicamente.
+
+ESTADO
+El proyecto queda preparado como base documental y operativa para publicación en GitHub con una estructura clara y contenidos en español.
